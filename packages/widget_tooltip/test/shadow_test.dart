@@ -6,9 +6,6 @@ void main() {
   testWidgets('bubble shadows follow the arrow during scale and fade', (
     tester,
   ) async {
-    final disabled = debugDisableShadows;
-    debugDisableShadows = false;
-    addTearDown(() => debugDisableShadows = disabled);
     await tester.binding.setSurfaceSize(const Size(800, 400));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
@@ -120,20 +117,27 @@ void main() {
         ),
       ),
     );
-    for (final controller in controllers) {
-      controller.show();
+    // Restore this before older test bindings verify their paint invariants.
+    final disabled = debugDisableShadows;
+    debugDisableShadows = false;
+    try {
+      for (final controller in controllers) {
+        controller.show();
+      }
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 150));
+      await expectLater(
+        find.byKey(frame),
+        matchesGoldenFile('goldens/halfway.png'),
+      );
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byKey(frame),
+        matchesGoldenFile('goldens/shadows.png'),
+      );
+    } finally {
+      debugDisableShadows = disabled;
     }
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 150));
-    await expectLater(
-      find.byKey(frame),
-      matchesGoldenFile('goldens/halfway.png'),
-    );
-    await tester.pumpAndSettle();
-    await expectLater(
-      find.byKey(frame),
-      matchesGoldenFile('goldens/shadows.png'),
-    );
   });
   testWidgets(
     'RTL resizing keeps the tip on target and transparent space outside the bubble tappable',
