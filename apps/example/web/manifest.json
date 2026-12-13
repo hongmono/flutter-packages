@@ -1,11 +1,11 @@
 {
-    "name": "example",
-    "short_name": "example",
+    "name": "Flutter Packages",
+    "short_name": "Flutter Packages",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "Live demos of widget_tooltip, burst_icon_button and draggable_float.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
-import 'package:flutter/semantics.dart';
+import 'package:flutter/rendering.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'enums.dart';
 import 'tooltip_animation_builder.dart';
@@ -18,9 +18,7 @@ export 'tooltip_controller.dart';
 
 /// A highly customizable tooltip widget that displays a message when triggered.
 ///
-/// Uses a two-phase positioning approach (from v1.1.4):
-/// 1. Renders the tooltip invisibly to measure its actual size
-/// 2. Uses the measured size to calculate overflow-adjusted offsets
+/// The bubble and arrow are positioned during layout, before the first paint.
 class WidgetTooltip extends StatefulWidget {
   const WidgetTooltip({
     super.key,
@@ -33,11 +31,14 @@ class WidgetTooltip extends StatefulWidget {
     this.onShow,
     this.onDismiss,
     this.controller,
-    this.messagePadding =
-        const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+    this.messagePadding = const EdgeInsets.symmetric(
+      vertical: 8,
+      horizontal: 16,
+    ),
     this.messageDecoration = const BoxDecoration(
-        color: Colors.black,
-        borderRadius: BorderRadius.all(Radius.circular(8))),
+      color: Colors.black,
+      borderRadius: BorderRadius.all(Radius.circular(8)),
+    ),
     this.padding = const EdgeInsets.all(16),
     this.axis = Axis.vertical,
     this.triggerMode,
@@ -202,7 +203,7 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     with SingleTickerProviderStateMixin {
   late final AnimationController _animationController;
   late final Animation<double> _animation;
-  late final TooltipController _controller;
+  late TooltipController _controller;
   WidgetTooltipTriggerMode? _triggerMode;
   WidgetTooltipDismissMode? _dismissMode;
   Timer? _autoDismissTimer;
@@ -210,7 +211,6 @@ class _WidgetTooltipState extends State<WidgetTooltip>
   Timer? _hideDelayTimer;
 
   final _targetKey = GlobalKey();
-  final _messageBoxKey = GlobalKey();
   final LayerLink _layerLink = LayerLink();
   OverlayEntry? _overlayEntry;
 
@@ -221,8 +221,10 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     super.initState();
     _animationController = AnimationController(vsync: this);
     _syncAnimationDurations();
-    _animation =
-        CurvedAnimation(parent: _animationController, curve: Curves.easeInOut);
+    _animation = CurvedAnimation(
+      parent: _animationController,
+      curve: Curves.easeInOut,
+    );
 
     _controller = widget.controller ?? TooltipController();
     _controller.addListener(_listener);
@@ -243,6 +245,17 @@ class _WidgetTooltipState extends State<WidgetTooltip>
   @override
   void didUpdateWidget(covariant WidgetTooltip oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (widget.controller != oldWidget.controller) {
+      _detachController(oldWidget.controller);
+      _animationController.reset();
+      _controller = widget.controller ?? TooltipController();
+      _controller.addListener(_listener);
+      if (_controller.isShow) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && _controller.isShow) _listener();
+        });
+      }
+    }
     _initProperties();
     if (oldWidget.animationDuration != widget.animationDuration ||
         oldWidget.showAnimationDuration != widget.showAnimationDuration ||
@@ -258,17 +271,19 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     }
   }
 
-  @override
-  void dispose() {
+  void _detachController(TooltipController? external) {
     _cancelAutoDismissTimer();
     _showDelayTimer?.cancel();
     _hideDelayTimer?.cancel();
     _removeOverlay();
-    _removeScrollListener();
     _controller.removeListener(_listener);
-    if (widget.controller == null) {
-      _controller.dispose();
-    }
+    if (external == null) _controller.dispose();
+  }
+
+  @override
+  void dispose() {
+    _detachController(widget.controller);
+    _removeScrollListener();
     _animationController.dispose();
     super.dispose();
   }
@@ -357,10 +372,7 @@ class _WidgetTooltipState extends State<WidgetTooltip>
         child: child,
       );
     } else if (widget.mouseCursor != null) {
-      child = MouseRegion(
-        cursor: widget.mouseCursor!,
-        child: child,
-      );
+      child = MouseRegion(cursor: widget.mouseCursor!, child: child);
     }
 
     // Wrap child with Semantics hints based on trigger mode
@@ -370,10 +382,10 @@ class _WidgetTooltipState extends State<WidgetTooltip>
         hint: _triggerMode == WidgetTooltipTriggerMode.longPress
             ? 'Long press to show tooltip'
             : _triggerMode == WidgetTooltipTriggerMode.tap
-                ? 'Tap to show tooltip'
-                : _triggerMode == WidgetTooltipTriggerMode.doubleTap
-                    ? 'Double tap to show tooltip'
-                    : null,
+            ? 'Tap to show tooltip'
+            : _triggerMode == WidgetTooltipTriggerMode.doubleTap
+            ? 'Double tap to show tooltip'
+            : null,
         child: child,
       );
     }
@@ -403,7 +415,11 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     if (_animationController.isAnimating) return;
     if (_overlayEntry != null) return;
 
-    final resolvedPadding = widget.padding.resolve(Directionality.of(context));
+    final target = _targetKey.currentContext?.findRenderObject() as RenderBox?;
+    if (target == null || !target.hasSize) return;
+    final textDirection = Directionality.of(context);
+    final resolvedPadding = widget.padding.resolve(textDirection);
+    final layout = _calculateLayout(target, textDirection);
     final horizontalPadding = resolvedPadding.left + resolvedPadding.right;
 
     final screenMaxWidth =
@@ -423,12 +439,8 @@ class _WidgetTooltipState extends State<WidgetTooltip>
         : widget.messageDecoration;
 
     final Widget messageContent = widget.decorationBuilder != null
-        ? KeyedSubtree(
-            key: _messageBoxKey,
-            child: widget.decorationBuilder!(widget.message),
-          )
+        ? widget.decorationBuilder!(widget.message)
         : Container(
-            key: _messageBoxKey,
             padding: widget.messagePadding,
             decoration: effectiveDecoration,
             child: widget.message,
@@ -437,75 +449,29 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     final Widget messageBox = Material(
       type: MaterialType.transparency,
       child: ConstrainedBox(
-        constraints: BoxConstraints(
-          maxWidth: effectiveMaxWidth,
-        ),
+        constraints: BoxConstraints(maxWidth: effectiveMaxWidth),
         child: messageContent,
       ),
     );
 
-    // Phase 1: Insert invisible overlay to measure message box size.
-    _overlayEntry = OverlayEntry(
-      builder: (_) {
-        return IgnorePointer(
-          child: Opacity(
-            opacity: 0,
-            child: Stack(children: [messageBox]),
-          ),
-        );
-      },
-    );
-
-    Overlay.of(context).insert(_overlayEntry!);
-
-    // Phase 2: Measure → calculate position → build final overlay
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-
-      final messageBoxRenderBox =
-          _messageBoxKey.currentContext?.findRenderObject() as RenderBox?;
-      final messageBoxSize = messageBoxRenderBox?.size;
-
-      _overlayEntry?.remove();
-      _overlayEntry = null;
-
-      if (messageBoxSize == null) return;
-
-      final textDirection = Directionality.of(context);
-      final layout = _calculateLayout(messageBoxSize, textDirection);
-      if (layout == null) return;
-
-      _insertFinalOverlay(
-        messageBox: messageBox,
-        messageBoxSize: messageBoxSize,
-        layout: layout,
+    _insertOverlay(messageBox, layout);
+    if (widget.animation != WidgetTooltipAnimation.none) {
+      _animationController.forward();
+    } else {
+      _animationController.value = 1.0;
+    }
+    if (widget.semanticLabel != null) {
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        widget.semanticLabel!,
+        textDirection,
       );
-
-      if (widget.animation != WidgetTooltipAnimation.none) {
-        _animationController.forward();
-      } else {
-        _animationController.value = 1.0;
-      }
-
-      // Announce tooltip content for screen readers
-      if (widget.semanticLabel != null) {
-        // ignore: deprecated_member_use, migrate to sendAnnouncement when minimum Flutter version is raised above 3.35
-        SemanticsService.announce(
-          widget.semanticLabel!,
-          TextDirection.ltr,
-        );
-      }
-    });
-
+    }
     _startAutoDismissTimer();
     widget.onShow?.call();
   }
 
-  void _insertFinalOverlay({
-    required Widget messageBox,
-    required Size messageBoxSize,
-    required _TooltipLayout layout,
-  }) {
+  void _insertOverlay(Widget messageBox, _TooltipLayout layout) {
     final animationBuilder = TooltipAnimationBuilder(
       animation: widget.animation,
       animationValue: _animation,
@@ -528,20 +494,35 @@ class _WidgetTooltipState extends State<WidgetTooltip>
       ),
     );
 
-    final ts = widget.triangleSize;
-    final combined = _buildCombinedTooltip(
-      messageBox: messageBox,
-      messageBoxSize: messageBoxSize,
-      triangle: triangle,
-      triangleSize: ts,
-      layout: layout,
+    // Overlap the triangle by one logical pixel to avoid a seam.
+    final gap = switch (layout.targetAnchor) {
+      Alignment.bottomCenter => EdgeInsets.only(
+        top: widget.triangleSize.height - 1,
+      ),
+      Alignment.topCenter => EdgeInsets.only(
+        bottom: widget.triangleSize.height - 1,
+      ),
+      Alignment.centerRight => EdgeInsets.only(
+        left: widget.triangleSize.width - 1,
+      ),
+      _ => EdgeInsets.only(right: widget.triangleSize.width - 1),
+    };
+    final combined = Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Padding(padding: gap, child: messageBox),
+        Positioned.fill(
+          child: CustomSingleChildLayout(
+            delegate: _ArrowDelegate(layout),
+            child: triangle,
+          ),
+        ),
+      ],
     );
-
-    final scaleAlignment = _scaleAlignment(layout.targetAnchor);
 
     _overlayEntry = OverlayEntry(
       builder: (_) {
-        Widget tooltipContent = combined.widget;
+        Widget tooltipContent = combined;
 
         // Wrap with close button if configured
         if (widget.closeButton != null) {
@@ -560,7 +541,7 @@ class _WidgetTooltipState extends State<WidgetTooltip>
         }
 
         tooltipContent = animationBuilder.build(
-          scaleAlignment: scaleAlignment,
+          scaleAlignment: layout.followerAnchor,
           child: widget.semanticLabel != null
               ? Semantics(
                   liveRegion: true,
@@ -592,11 +573,9 @@ class _WidgetTooltipState extends State<WidgetTooltip>
                 )
               else
                 const SizedBox.expand(),
-              CompositedTransformFollower(
+              _TooltipFollower(
                 link: _layerLink,
-                targetAnchor: layout.targetAnchor,
-                followerAnchor: layout.followerAnchor,
-                offset: combined.offset,
+                layout: layout,
                 child: tooltipContent,
               ),
             ],
@@ -606,74 +585,6 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     );
 
     Overlay.of(context).insert(_overlayEntry!);
-  }
-
-  ({Widget widget, Offset offset}) _buildCombinedTooltip({
-    required Widget messageBox,
-    required Size messageBoxSize,
-    required Widget triangle,
-    required Size triangleSize,
-    required _TooltipLayout layout,
-  }) {
-    final dx = layout.dx;
-    final dy = layout.dy;
-    final ts = triangleSize;
-    final isVertical = layout.targetAnchor == Alignment.bottomCenter ||
-        layout.targetAnchor == Alignment.topCenter;
-
-    if (!isVertical &&
-        layout.targetAnchor != Alignment.centerRight &&
-        layout.targetAnchor != Alignment.centerLeft) {
-      return (widget: messageBox, offset: Offset.zero);
-    }
-
-    // Triangle position along the cross-axis
-    final double triangleCrossPos = isVertical
-        ? messageBoxSize.width / 2 - dx - ts.width / 2
-        : messageBoxSize.height / 2 - dy - ts.height / 2;
-
-    // Determine padding and positioning based on direction
-    final ({EdgeInsets padding, Map<String, double?> position, Offset offset})
-        dirConfig = switch (layout.targetAnchor) {
-      Alignment.bottomCenter => (
-          padding: EdgeInsets.only(top: ts.height - 1),
-          position: {'top': 0.0, 'left': triangleCrossPos},
-          offset: Offset(dx, widget.targetPadding),
-        ),
-      Alignment.topCenter => (
-          padding: EdgeInsets.only(bottom: ts.height - 1),
-          position: {'bottom': 0.0, 'left': triangleCrossPos},
-          offset: Offset(dx, -widget.targetPadding),
-        ),
-      Alignment.centerRight => (
-          padding: EdgeInsets.only(left: ts.width - 1),
-          position: {'left': 0.0, 'top': triangleCrossPos},
-          offset: Offset(widget.targetPadding, dy),
-        ),
-      Alignment.centerLeft => (
-          padding: EdgeInsets.only(right: ts.width - 1),
-          position: {'right': 0.0, 'top': triangleCrossPos},
-          offset: Offset(-widget.targetPadding, dy),
-        ),
-      _ => throw StateError('Unreachable'),
-    };
-
-    return (
-      widget: Stack(
-        clipBehavior: Clip.none,
-        children: [
-          Padding(padding: dirConfig.padding, child: messageBox),
-          Positioned(
-            top: dirConfig.position['top'],
-            bottom: dirConfig.position['bottom'],
-            left: dirConfig.position['left'],
-            right: dirConfig.position['right'],
-            child: triangle,
-          ),
-        ],
-      ),
-      offset: dirConfig.offset,
-    );
   }
 
   Widget _buildWithCloseButton({
@@ -691,11 +602,7 @@ class _WidgetTooltipState extends State<WidgetTooltip>
         behavior: HitTestBehavior.opaque,
         child: Padding(
           padding: const EdgeInsets.all(4),
-          child: Icon(
-            Icons.close,
-            size: config.size,
-            color: config.color,
-          ),
+          child: Icon(Icons.close, size: config.size, color: config.color),
         ),
       ),
     );
@@ -743,179 +650,52 @@ class _WidgetTooltipState extends State<WidgetTooltip>
   // Layout calculation
   // ---------------------------------------------------------------------------
 
-  _TooltipLayout? _calculateLayout(
-      Size messageBoxSize, TextDirection textDirection) {
-    final renderBox =
-        _targetKey.currentContext?.findRenderObject() as RenderBox?;
-    if (renderBox == null) return null;
-
+  _TooltipLayout _calculateLayout(
+    RenderBox renderBox,
+    TextDirection textDirection,
+  ) {
     final mediaQuery = MediaQuery.of(context);
     final screenSize = mediaQuery.size;
     final safePadding = mediaQuery.padding;
 
-    final targetSize = renderBox.size;
-    final targetPosition = renderBox.localToGlobal(Offset.zero);
-
-    final anchors = _resolveAnchors(
-      targetPosition: targetPosition,
-      targetSize: targetSize,
-      textDirection: textDirection,
-      screenSize: screenSize,
-    );
-    final offsets = _resolveOffsets(
-      messageBoxSize: messageBoxSize,
-      targetSize: targetSize,
-      targetPosition: targetPosition,
-      screenSize: screenSize,
-      safePadding: safePadding,
-      isTop: anchors.isTop,
-      isBottom: anchors.isBottom,
-      isLeft: anchors.isLeft,
-      isRight: anchors.isRight,
-    );
-
-    return _TooltipLayout(
-      targetAnchor: anchors.targetAnchor,
-      followerAnchor: anchors.followerAnchor,
-      dx: widget.offsetIgnore ? 0.0 : offsets.dx,
-      dy: widget.offsetIgnore ? 0.0 : offsets.dy,
-    );
-  }
-
-  ({
-    Alignment targetAnchor,
-    Alignment followerAnchor,
-    bool isTop,
-    bool isBottom,
-    bool isLeft,
-    bool isRight,
-  }) _resolveAnchors({
-    required Offset targetPosition,
-    required Size targetSize,
-    required TextDirection textDirection,
-    required Size screenSize,
-  }) {
-    final targetCenter = Offset(
-      targetPosition.dx + targetSize.width / 2,
-      targetPosition.dy + targetSize.height / 2,
-    );
-
-    final bool isRtl = textDirection == TextDirection.rtl;
-    final bool inLeftHalf = targetCenter.dx <= screenSize.width / 2;
-
-    final bool isLeft = switch (widget.direction) {
+    final center =
+        renderBox.localToGlobal(Offset.zero) +
+        renderBox.size.center(Offset.zero);
+    final inLeftHalf = center.dx <= screenSize.width / 2;
+    final showRight = switch (widget.direction) {
       WidgetTooltipDirection.left => false,
       WidgetTooltipDirection.right => true,
-      _ => widget.autoFlip ? (isRtl ? !inLeftHalf : inLeftHalf) : true,
-    };
-
-    final bool isRight = switch (widget.direction) {
-      WidgetTooltipDirection.left => true,
-      WidgetTooltipDirection.right => false,
-      _ => widget.autoFlip ? (isRtl ? inLeftHalf : !inLeftHalf) : false,
-    };
-
-    final bool isBottom = switch (widget.direction) {
-      WidgetTooltipDirection.top => true,
-      WidgetTooltipDirection.bottom => false,
       _ =>
-        widget.autoFlip ? targetCenter.dy > screenSize.height / 2 : false,
+        !widget.autoFlip ||
+            (textDirection == TextDirection.rtl ? !inLeftHalf : inLeftHalf),
     };
-
-    final bool isTop = switch (widget.direction) {
+    final showBelow = switch (widget.direction) {
       WidgetTooltipDirection.top => false,
       WidgetTooltipDirection.bottom => true,
-      _ =>
-        widget.autoFlip ? targetCenter.dy <= screenSize.height / 2 : true,
+      _ => !widget.autoFlip || center.dy <= screenSize.height / 2,
     };
 
-    final Alignment targetAnchor = switch (widget.axis) {
-      Axis.horizontal when isRight => Alignment.centerLeft,
-      Axis.horizontal when isLeft => Alignment.centerRight,
-      Axis.vertical when isTop => Alignment.bottomCenter,
-      Axis.vertical when isBottom => Alignment.topCenter,
-      _ => Alignment.center,
-    };
-
-    final Alignment followerAnchor = switch (widget.axis) {
-      Axis.horizontal when isRight => Alignment.centerRight,
-      Axis.horizontal when isLeft => Alignment.centerLeft,
-      Axis.vertical when isTop => Alignment.topCenter,
-      Axis.vertical when isBottom => Alignment.bottomCenter,
-      _ => Alignment.center,
-    };
-
-    return (
+    final vertical = widget.axis == Axis.vertical;
+    final targetAnchor = vertical
+        ? (showBelow ? Alignment.bottomCenter : Alignment.topCenter)
+        : (showRight ? Alignment.centerRight : Alignment.centerLeft);
+    final edgeDistance = vertical
+        ? min(center.dx, screenSize.width - center.dx)
+        : min(center.dy, screenSize.height - center.dy);
+    final padding = vertical
+        ? widget.padding.horizontal
+        : widget.padding.vertical;
+    return _TooltipLayout(
       targetAnchor: targetAnchor,
-      followerAnchor: followerAnchor,
-      isTop: isTop,
-      isBottom: isBottom,
-      isLeft: isLeft,
-      isRight: isRight,
+      targetPadding: widget.targetPadding,
+      availableHalfExtent: widget.offsetIgnore
+          ? double.infinity
+          : edgeDistance - padding / 2,
+      shiftTowardsEnd: vertical ? showRight : showBelow,
+      safeOffset: vertical
+          ? (showRight ? safePadding.left : -safePadding.right)
+          : (showBelow ? safePadding.top : safePadding.bottom),
     );
-  }
-
-  ({double dx, double dy}) _resolveOffsets({
-    required Size messageBoxSize,
-    required Size targetSize,
-    required Offset targetPosition,
-    required Size screenSize,
-    required EdgeInsets safePadding,
-    required bool isTop,
-    required bool isBottom,
-    required bool isLeft,
-    required bool isRight,
-  }) {
-    // Horizontal overflow adjustment
-    final double overflowWidth = (messageBoxSize.width - targetSize.width) / 2;
-    final edgeFromLeft = targetPosition.dx - overflowWidth;
-    final edgeFromRight = screenSize.width -
-        (targetPosition.dx + targetSize.width + overflowWidth);
-    final edgeFromHorizontal = min(edgeFromLeft, edgeFromRight);
-
-    double dx = 0;
-    if (edgeFromHorizontal < widget.padding.horizontal / 2) {
-      if (isLeft) {
-        dx = safePadding.left +
-            (widget.padding.horizontal / 2) -
-            edgeFromHorizontal;
-      } else if (isRight) {
-        dx = -safePadding.right -
-            (widget.padding.horizontal / 2) +
-            edgeFromHorizontal;
-      }
-    }
-
-    // Vertical overflow adjustment
-    final double overflowHeight =
-        (messageBoxSize.height - targetSize.height) / 2;
-    final edgeFromTop = targetPosition.dy - overflowHeight;
-    final edgeFromBottom = screenSize.height -
-        (targetPosition.dy + targetSize.height + overflowHeight);
-    final edgeFromVertical = min(edgeFromTop, edgeFromBottom);
-
-    double dy = 0;
-    if (edgeFromVertical < widget.padding.vertical / 2) {
-      if (isTop) {
-        dy = safePadding.top + (widget.padding.vertical / 2) - edgeFromVertical;
-      } else if (isBottom) {
-        dy = safePadding.bottom -
-            (widget.padding.vertical / 2) +
-            edgeFromVertical;
-      }
-    }
-
-    return (dx: dx, dy: dy);
-  }
-
-  Alignment _scaleAlignment(Alignment targetAnchor) {
-    return switch (targetAnchor) {
-      Alignment.topCenter => Alignment.bottomCenter,
-      Alignment.bottomCenter => Alignment.topCenter,
-      Alignment.centerLeft => Alignment.centerRight,
-      Alignment.centerRight => Alignment.centerLeft,
-      _ => Alignment.center,
-    };
   }
 
   /// Resolves the effective barrier config, merging deprecated top-level
@@ -955,17 +735,101 @@ class _WidgetTooltipState extends State<WidgetTooltip>
   }
 }
 
-/// Internal layout result for tooltip positioning.
+// The direction is known from the target alone. Only the cross-axis shift
+// depends on the message size. Both render objects use the same bubble size.
 class _TooltipLayout {
   const _TooltipLayout({
     required this.targetAnchor,
-    required this.followerAnchor,
-    required this.dx,
-    required this.dy,
+    required this.targetPadding,
+    required this.availableHalfExtent,
+    required this.shiftTowardsEnd,
+    required this.safeOffset,
   });
 
   final Alignment targetAnchor;
-  final Alignment followerAnchor;
-  final double dx;
-  final double dy;
+  Alignment get followerAnchor => -targetAnchor;
+  final double targetPadding;
+  final double availableHalfExtent;
+  final bool shiftTowardsEnd;
+  final double safeOffset;
+
+  Offset shift(Size bubble) {
+    final vertical = targetAnchor.x == 0;
+    final halfSize = (vertical ? bubble.width : bubble.height) / 2;
+    final overflow = halfSize - availableHalfExtent;
+    if (overflow <= 0) return Offset.zero;
+    final delta = safeOffset + (shiftTowardsEnd ? overflow : -overflow);
+    return vertical ? Offset(delta, 0) : Offset(0, delta);
+  }
+}
+
+class _ArrowDelegate extends SingleChildLayoutDelegate {
+  const _ArrowDelegate(this.layout);
+  final _TooltipLayout layout;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      const BoxConstraints();
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    final anchor = layout.followerAnchor;
+    // Counteract the bubble shift so the tip keeps pointing at the target.
+    return anchor.alongSize(size) -
+        anchor.alongSize(childSize) -
+        layout.shift(size);
+  }
+
+  @override
+  bool shouldRelayout(_ArrowDelegate oldDelegate) =>
+      layout != oldDelegate.layout;
+}
+
+class _TooltipFollower extends SingleChildRenderObjectWidget {
+  const _TooltipFollower({
+    required this.link,
+    required this.layout,
+    required super.child,
+  });
+
+  final LayerLink link;
+  final _TooltipLayout layout;
+
+  @override
+  _RenderTooltipFollower createRenderObject(BuildContext context) =>
+      _RenderTooltipFollower(link, layout);
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    _RenderTooltipFollower renderObject,
+  ) {
+    renderObject
+      ..link = link
+      ..placement = layout;
+  }
+}
+
+// Retain Flutter's layer tracking, transforms and hit testing. The child has
+// its final size here, so no measuring overlay or post-frame rebuild is needed.
+class _RenderTooltipFollower extends RenderFollowerLayer {
+  _RenderTooltipFollower(LayerLink link, this._layout) : super(link: link);
+
+  _TooltipLayout _layout;
+
+  set placement(_TooltipLayout value) {
+    if (_layout == value) return;
+    _layout = value;
+    markNeedsLayout();
+  }
+
+  @override
+  void performLayout() {
+    super.performLayout();
+    leaderAnchor = _layout.targetAnchor;
+    followerAnchor = _layout.followerAnchor;
+    offset =
+        _layout.shift(size) +
+        Offset(leaderAnchor.x, leaderAnchor.y) * _layout.targetPadding;
+  }
 }

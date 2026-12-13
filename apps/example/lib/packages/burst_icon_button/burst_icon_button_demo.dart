@@ -1,5 +1,5 @@
 import 'package:burst_icon_button/burst_icon_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BurstIconButtonDemo extends StatelessWidget {
   const BurstIconButtonDemo({super.key});
@@ -7,10 +7,7 @@ class BurstIconButtonDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Burst Icon Button'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Burst Icon Button'), centerTitle: true),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
         child: Column(
@@ -18,9 +15,9 @@ class BurstIconButtonDemo extends StatelessWidget {
           children: [
             Text(
               'Tap or long-press any button below',
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Colors.grey[600],
-                  ),
+              style: Theme.of(
+                context,
+              ).textTheme.bodyLarge?.copyWith(color: Colors.grey[600]),
             ),
             const SizedBox(height: 32),
 
@@ -30,10 +27,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               subtitle: 'Default icon with pressed & burst variants',
               child: BurstIconButton(
                 icon: const Icon(Icons.favorite_border, size: 48),
-                pressedIcon:
-                    const Icon(Icons.favorite, size: 48, color: Colors.red),
-                burstIcon:
-                    const Icon(Icons.heart_broken, size: 48, color: Colors.red),
+                pressedIcon: const Icon(
+                  Icons.favorite,
+                  size: 48,
+                  color: Colors.red,
+                ),
+                burstIcon: const Icon(
+                  Icons.heart_broken,
+                  size: 48,
+                  color: Colors.red,
+                ),
                 onPressed: () {},
               ),
             ),
@@ -44,10 +47,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               subtitle: 'crossAmplitude: 40, burstDistance: 150',
               child: BurstIconButton(
                 icon: const Icon(Icons.star_border, size: 48),
-                pressedIcon:
-                    const Icon(Icons.star, size: 48, color: Colors.amber),
-                burstIcon:
-                    const Icon(Icons.star, size: 48, color: Colors.orange),
+                pressedIcon: const Icon(
+                  Icons.star,
+                  size: 48,
+                  color: Colors.amber,
+                ),
+                burstIcon: const Icon(
+                  Icons.star,
+                  size: 48,
+                  color: Colors.orange,
+                ),
                 crossAmplitude: 40,
                 burstDistance: 150,
                 onPressed: () {},
@@ -60,10 +69,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               subtitle: 'throttleDuration: 50ms, duration: 800ms',
               child: BurstIconButton(
                 icon: const Icon(Icons.thumb_up_off_alt, size: 48),
-                pressedIcon:
-                    const Icon(Icons.thumb_up, size: 48, color: Colors.blue),
-                burstIcon:
-                    const Icon(Icons.thumb_up, size: 48, color: Colors.blue),
+                pressedIcon: const Icon(
+                  Icons.thumb_up,
+                  size: 48,
+                  color: Colors.blue,
+                ),
+                burstIcon: const Icon(
+                  Icons.thumb_up,
+                  size: 48,
+                  color: Colors.blue,
+                ),
                 throttleDuration: const Duration(milliseconds: 50),
                 duration: const Duration(milliseconds: 800),
                 onPressed: () {},
@@ -75,10 +90,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               title: '🔥 Fire — Multi-Burst',
               subtitle: 'burstCount: 3, Curves.easeOutCubic',
               child: BurstIconButton(
-                icon: const Icon(Icons.local_fire_department,
-                    size: 48, color: Colors.orange),
-                burstIcon: const Icon(Icons.local_fire_department,
-                    size: 48, color: Colors.deepOrange),
+                icon: const Icon(
+                  Icons.local_fire_department,
+                  size: 48,
+                  color: Colors.orange,
+                ),
+                burstIcon: const Icon(
+                  Icons.local_fire_department,
+                  size: 48,
+                  color: Colors.deepOrange,
+                ),
                 burstCount: 3,
                 crossAmplitude: 30,
                 burstCurve: Curves.easeOutCubic,
@@ -93,10 +114,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               subtitle: 'duration: 2000ms, burstDistance: 200',
               child: BurstIconButton(
                 icon: const Icon(Icons.rocket_launch_outlined, size: 48),
-                pressedIcon: const Icon(Icons.rocket_launch,
-                    size: 48, color: Colors.deepPurple),
-                burstIcon: const Icon(Icons.rocket_launch,
-                    size: 48, color: Colors.purple),
+                pressedIcon: const Icon(
+                  Icons.rocket_launch,
+                  size: 48,
+                  color: Colors.deepPurple,
+                ),
+                burstIcon: const Icon(
+                  Icons.rocket_launch,
+                  size: 48,
+                  color: Colors.purple,
+                ),
                 duration: const Duration(milliseconds: 2000),
                 burstDistance: 200,
                 crossAmplitude: 5,
@@ -110,10 +137,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               subtitle: 'size: 24, burstCurve: Curves.bounceOut',
               child: BurstIconButton(
                 icon: const Icon(Icons.auto_awesome_outlined, size: 24),
-                pressedIcon: const Icon(Icons.auto_awesome,
-                    size: 24, color: Colors.yellow),
-                burstIcon: const Icon(Icons.auto_awesome,
-                    size: 24, color: Colors.amber),
+                pressedIcon: const Icon(
+                  Icons.auto_awesome,
+                  size: 24,
+                  color: Colors.yellow,
+                ),
+                burstIcon: const Icon(
+                  Icons.auto_awesome,
+                  size: 24,
+                  color: Colors.amber,
+                ),
                 burstCurve: Curves.bounceOut,
                 burstCount: 2,
                 onPressed: () {},
@@ -126,10 +159,16 @@ class BurstIconButtonDemo extends StatelessWidget {
               subtitle: 'maxConcurrentBursts: 3, burstCount: 5',
               child: BurstIconButton(
                 icon: const Icon(Icons.bolt_outlined, size: 32),
-                pressedIcon:
-                    const Icon(Icons.bolt, size: 32, color: Colors.amber),
-                burstIcon:
-                    const Icon(Icons.bolt, size: 32, color: Colors.amber),
+                pressedIcon: const Icon(
+                  Icons.bolt,
+                  size: 32,
+                  color: Colors.amber,
+                ),
+                burstIcon: const Icon(
+                  Icons.bolt,
+                  size: 32,
+                  color: Colors.amber,
+                ),
                 burstCount: 5,
                 maxConcurrentBursts: 3,
                 onPressed: () {},
@@ -140,9 +179,9 @@ class BurstIconButtonDemo extends StatelessWidget {
             Center(
               child: Text(
                 'Long-press for continuous burst!',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Colors.grey,
-                    ),
+                style: Theme.of(
+                  context,
+                ).textTheme.bodySmall?.copyWith(color: Colors.grey),
               ),
             ),
           ],
@@ -177,9 +216,9 @@ class _DemoSection extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey[600],
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.grey[600]),
                 ),
               ],
             ),

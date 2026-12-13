@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'packages/burst_icon_button/burst_icon_button_demo.dart';
 import 'packages/floating_widget/floating_widget_demo.dart';
@@ -42,7 +42,7 @@ class HomePage extends StatelessWidget {
       route: '/widget_tooltip',
       icon: Icons.chat_bubble_outline,
       color: Colors.indigo,
-      version: '1.3.0',
+      version: '1.5.0',
     ),
     _PackageInfo(
       name: 'burst_icon_button',
@@ -50,7 +50,7 @@ class HomePage extends StatelessWidget {
       route: '/burst_icon_button',
       icon: Icons.favorite,
       color: Colors.red,
-      version: '0.2.0',
+      version: '0.2.4',
     ),
     _PackageInfo(
       name: 'draggable_float',
@@ -58,7 +58,7 @@ class HomePage extends StatelessWidget {
       route: '/floating_widget',
       icon: Icons.drag_indicator,
       color: Colors.teal,
-      version: '0.1.0',
+      version: '0.1.5',
     ),
   ];
 
@@ -75,7 +75,7 @@ class HomePage extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             sliver: SliverList.separated(
               itemCount: _packages.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final pkg = _packages[index];
                 return _PackageCard(info: pkg);
@@ -88,9 +88,9 @@ class HomePage extends StatelessWidget {
               child: Center(
                 child: Text(
                   'by hongmono',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Colors.grey,
-                      ),
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodySmall?.copyWith(color: Colors.grey),
                 ),
               ),
             ),
@@ -131,9 +131,7 @@ class _PackageCard extends StatelessWidget {
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: info.color.withValues(alpha: 0.2),
-        ),
+        side: BorderSide(color: info.color.withValues(alpha: 0.2)),
       ),
       child: InkWell(
         onTap: () => Navigator.pushNamed(context, info.route),
@@ -159,15 +157,15 @@ class _PackageCard extends StatelessWidget {
                       children: [
                         Text(
                           info.name,
-                          style:
-                              Theme.of(context).textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(width: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(
-                              horizontal: 8, vertical: 2),
+                            horizontal: 8,
+                            vertical: 2,
+                          ),
                           decoration: BoxDecoration(
                             color: info.color.withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(12),
@@ -186,9 +184,9 @@ class _PackageCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       info.description,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            color: Colors.grey[600],
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
                     ),
                   ],
                 ),

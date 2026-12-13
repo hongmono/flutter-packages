@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_tooltip/widget_tooltip.dart';
 
 /// Helper function to create consistent tooltip decoration
@@ -107,9 +107,9 @@ class _TriggerModesPageState extends State<_TriggerModesPage> {
         const SizedBox(height: 8),
         Text(
           'Different ways to show tooltips',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
         ),
         const SizedBox(height: 32),
         Wrap(
@@ -231,9 +231,9 @@ class _DismissModesPage extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Different ways to hide tooltips',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
         ),
         const SizedBox(height: 32),
         Wrap(
@@ -322,16 +322,18 @@ class _DirectionsPage extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Control tooltip placement',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
         ),
         const SizedBox(height: 48),
         Center(
           child: Column(
             children: [
-              Text('Vertical Axis',
-                  style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                'Vertical Axis',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
               const SizedBox(height: 24),
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -346,7 +348,9 @@ class _DirectionsPage extends StatelessWidget {
                     ),
                     triangleColor: Colors.blue[700]!,
                     child: _DirectionButton(
-                        icon: Icons.arrow_upward, label: 'Top'),
+                      icon: Icons.arrow_upward,
+                      label: 'Top',
+                    ),
                   ),
                   const SizedBox(width: 24),
                   WidgetTooltip(
@@ -359,7 +363,9 @@ class _DirectionsPage extends StatelessWidget {
                     ),
                     triangleColor: Colors.green[700]!,
                     child: _DirectionButton(
-                        icon: Icons.arrow_downward, label: 'Bottom'),
+                      icon: Icons.arrow_downward,
+                      label: 'Bottom',
+                    ),
                   ),
                 ],
               ),
@@ -370,8 +376,10 @@ class _DirectionsPage extends StatelessWidget {
         Center(
           child: Column(
             children: [
-              Text('Horizontal Axis',
-                  style: Theme.of(context).textTheme.titleSmall),
+              Text(
+                'Horizontal Axis',
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
               const SizedBox(height: 24),
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -386,8 +394,10 @@ class _DirectionsPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     triangleColor: Colors.orange[700]!,
-                    child:
-                        _DirectionButton(icon: Icons.arrow_back, label: 'Left'),
+                    child: _DirectionButton(
+                      icon: Icons.arrow_back,
+                      label: 'Left',
+                    ),
                   ),
                   const SizedBox(width: 24),
                   WidgetTooltip(
@@ -401,7 +411,9 @@ class _DirectionsPage extends StatelessWidget {
                     ),
                     triangleColor: Colors.purple[700]!,
                     child: _DirectionButton(
-                        icon: Icons.arrow_forward, label: 'Right'),
+                      icon: Icons.arrow_forward,
+                      label: 'Right',
+                    ),
                   ),
                 ],
               ),
@@ -429,9 +441,9 @@ class _AnimationsPage extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'Different animation styles',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
         ),
         const SizedBox(height: 32),
         Wrap(
@@ -469,8 +481,10 @@ class _AnimationsPage extends StatelessWidget {
                 triggerMode: WidgetTooltipTriggerMode.tap,
                 animation: WidgetTooltipAnimation.scaleAndFade,
                 animationDuration: const Duration(milliseconds: 300),
-                child:
-                    _AnimationButton(icon: Icons.auto_awesome, label: 'Both'),
+                child: _AnimationButton(
+                  icon: Icons.auto_awesome,
+                  label: 'Both',
+                ),
               ),
             ),
             _DemoCard(
@@ -525,9 +539,13 @@ class _FeaturesPage extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    const Text('Auto',
-                        style: TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w500)),
+                    const Text(
+                      'Auto',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     WidgetTooltip(
                       message: const Text('Position based on screen center'),
@@ -547,9 +565,13 @@ class _FeaturesPage extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    const Text('Fixed: Top',
-                        style: TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w500)),
+                    const Text(
+                      'Fixed: Top',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     WidgetTooltip(
                       message: const Text('Always on top'),
@@ -570,9 +592,13 @@ class _FeaturesPage extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    const Text('Fixed: Bottom',
-                        style: TextStyle(
-                            fontSize: 12, fontWeight: FontWeight.w500)),
+                    const Text(
+                      'Fixed: Bottom',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
                     const SizedBox(height: 8),
                     WidgetTooltip(
                       message: const Text('Always on bottom'),
@@ -616,19 +642,26 @@ class _FeaturesPage extends StatelessWidget {
                           CircleAvatar(
                             radius: 20,
                             backgroundColor: Colors.indigo[100],
-                            child:
-                                const Icon(Icons.person, color: Colors.indigo),
+                            child: const Icon(
+                              Icons.person,
+                              color: Colors.indigo,
+                            ),
                           ),
                           const SizedBox(width: 12),
                           const Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('John Doe',
-                                  style:
-                                      TextStyle(fontWeight: FontWeight.bold)),
-                              Text('Software Engineer',
-                                  style: TextStyle(
-                                      fontSize: 12, color: Colors.grey)),
+                              Text(
+                                'John Doe',
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                              ),
+                              Text(
+                                'Software Engineer',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey,
+                                ),
+                              ),
                             ],
                           ),
                         ],
@@ -641,9 +674,13 @@ class _FeaturesPage extends StatelessWidget {
                         children: [
                           Icon(Icons.email, size: 14, color: Colors.grey[600]),
                           const SizedBox(width: 4),
-                          Text('john@example.com',
-                              style: TextStyle(
-                                  fontSize: 12, color: Colors.grey[600])),
+                          Text(
+                            'john@example.com',
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.grey[600],
+                            ),
+                          ),
                         ],
                       ),
                     ],
@@ -731,7 +768,10 @@ class _TooltipGroupDemoState extends State<_TooltipGroupDemo> {
           messageDecoration: _tooltipDecoration(Colors.blue),
           triangleColor: Colors.blue,
           child: _FeatureButton(
-              icon: Icons.looks_one, label: 'A', color: Colors.blue),
+            icon: Icons.looks_one,
+            label: 'A',
+            color: Colors.blue,
+          ),
         ),
         WidgetTooltip(
           message: const Text('Others auto-dismiss!'),
@@ -740,7 +780,10 @@ class _TooltipGroupDemoState extends State<_TooltipGroupDemo> {
           messageDecoration: _tooltipDecoration(Colors.green),
           triangleColor: Colors.green,
           child: _FeatureButton(
-              icon: Icons.looks_two, label: 'B', color: Colors.green),
+            icon: Icons.looks_two,
+            label: 'B',
+            color: Colors.green,
+          ),
         ),
         WidgetTooltip(
           message: const Text('Try tapping each one!'),
@@ -749,7 +792,10 @@ class _TooltipGroupDemoState extends State<_TooltipGroupDemo> {
           messageDecoration: _tooltipDecoration(Colors.orange),
           triangleColor: Colors.orange,
           child: _FeatureButton(
-              icon: Icons.looks_3, label: 'C', color: Colors.orange),
+            icon: Icons.looks_3,
+            label: 'C',
+            color: Colors.orange,
+          ),
         ),
       ],
     );
@@ -772,9 +818,9 @@ class _ListViewPage extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           'All tooltips appear above (direction: top). Scroll dismisses them automatically.',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
         ),
         const SizedBox(height: 16),
         ListView.separated(
@@ -830,7 +876,7 @@ class _ListViewPage extends StatelessWidget {
               ),
             );
           },
-          separatorBuilder: (_, __) => const SizedBox(height: 12),
+          separatorBuilder: (_, _) => const SizedBox(height: 12),
           itemCount: 15,
         ),
       ],
@@ -856,9 +902,9 @@ class _TimingPage extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             'Control show/hide delays and max width',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Colors.grey[600],
-                ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
           ),
           const SizedBox(height: 32),
           Wrap(
@@ -963,9 +1009,9 @@ class _AdvancedPageState extends State<_AdvancedPage> {
         const SizedBox(height: 8),
         Text(
           'Barrier, close button, shadows, and more',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Colors.grey[600],
-              ),
+          style: Theme.of(
+            context,
+          ).textTheme.bodyMedium?.copyWith(color: Colors.grey[600]),
         ),
         const SizedBox(height: 32),
 
@@ -1203,9 +1249,9 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+      style: Theme.of(
+        context,
+      ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
     );
   }
 }
@@ -1215,11 +1261,7 @@ class _DemoCard extends StatelessWidget {
   final String? description;
   final Widget child;
 
-  const _DemoCard({
-    required this.label,
-    this.description,
-    required this.child,
-  });
+  const _DemoCard({required this.label, this.description, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -1229,14 +1271,18 @@ class _DemoCard extends StatelessWidget {
         children: [
           child,
           const SizedBox(height: 12),
-          Text(label,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-              textAlign: TextAlign.center),
+          Text(
+            label,
+            style: const TextStyle(fontWeight: FontWeight.w600),
+            textAlign: TextAlign.center,
+          ),
           if (description != null) ...[
             const SizedBox(height: 4),
-            Text(description!,
-                style: TextStyle(fontSize: 11, color: Colors.grey[600]),
-                textAlign: TextAlign.center),
+            Text(
+              description!,
+              style: TextStyle(fontSize: 11, color: Colors.grey[600]),
+              textAlign: TextAlign.center,
+            ),
           ],
         ],
       ),
@@ -1275,11 +1321,14 @@ class _DemoButton extends StatelessWidget {
         children: [
           Icon(icon, color: Colors.white, size: 28),
           const SizedBox(height: 4),
-          Text(label,
-              style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500)),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
         ],
       ),
     );
@@ -1336,9 +1385,13 @@ class _AnimationButton extends StatelessWidget {
         children: [
           Icon(icon, color: Colors.white, size: 32),
           const SizedBox(height: 8),
-          Text(label,
-              style: const TextStyle(
-                  color: Colors.white, fontWeight: FontWeight.w600)),
+          Text(
+            label,
+            style: const TextStyle(
+              color: Colors.white,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ],
       ),
     );
@@ -1361,14 +1414,17 @@ class _FeatureSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title,
-            style: Theme.of(context)
-                .textTheme
-                .titleMedium
-                ?.copyWith(fontWeight: FontWeight.bold)),
+        Text(
+          title,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 4),
-        Text(description,
-            style: TextStyle(color: Colors.grey[600], fontSize: 13)),
+        Text(
+          description,
+          style: TextStyle(color: Colors.grey[600], fontSize: 13),
+        ),
         const SizedBox(height: 20),
         child,
       ],
@@ -1401,9 +1457,14 @@ class _FeatureButton extends StatelessWidget {
         children: [
           Icon(icon, color: color, size: 20),
           const SizedBox(width: 8),
-          Text(label,
-              style: TextStyle(
-                  color: color, fontWeight: FontWeight.w600, fontSize: 13)),
+          Text(
+            label,
+            style: TextStyle(
+              color: color,
+              fontWeight: FontWeight.w600,
+              fontSize: 13,
+            ),
+          ),
         ],
       ),
     );

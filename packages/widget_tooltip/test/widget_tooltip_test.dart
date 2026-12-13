@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:widget_tooltip/widget_tooltip.dart';
 
@@ -89,8 +89,9 @@ void main() {
         expect(find.text('Tooltip message'), findsOneWidget);
       });
 
-      testWidgets('manual mode does not show on tap',
-          (WidgetTester tester) async {
+      testWidgets('manual mode does not show on tap', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -111,8 +112,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('hover shows and hides tooltip on mouse enter/exit',
-          (WidgetTester tester) async {
+      testWidgets('hover shows and hides tooltip on mouse enter/exit', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -129,8 +131,9 @@ void main() {
         );
 
         // Create a mouse and hover over target
-        final gesture =
-            await tester.createGesture(kind: PointerDeviceKind.mouse);
+        final gesture = await tester.createGesture(
+          kind: PointerDeviceKind.mouse,
+        );
         await gesture.addPointer(location: Offset.zero);
         addTearDown(gesture.removePointer);
 
@@ -201,8 +204,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('toggle() toggles tooltip visibility',
-          (WidgetTester tester) async {
+      testWidgets('toggle() toggles tooltip visibility', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -234,8 +238,9 @@ void main() {
     });
 
     group('DismissMode', () {
-      testWidgets('tapAnywhere dismisses on tap inside',
-          (WidgetTester tester) async {
+      testWidgets('tapAnywhere dismisses on tap inside', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -262,8 +267,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('tapInside only dismisses on tap inside tooltip',
-          (WidgetTester tester) async {
+      testWidgets('tapInside only dismisses on tap inside tooltip', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -290,8 +296,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('manual mode does not dismiss on tap',
-          (WidgetTester tester) async {
+      testWidgets('manual mode does not dismiss on tap', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -407,8 +414,9 @@ void main() {
         expect(find.text('Tooltip message'), findsOneWidget);
       });
 
-      testWidgets('none animation shows immediately',
-          (WidgetTester tester) async {
+      testWidgets('none animation shows immediately', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -460,8 +468,9 @@ void main() {
     });
 
     group('Callbacks', () {
-      testWidgets('onShow is called when tooltip shows',
-          (WidgetTester tester) async {
+      testWidgets('onShow is called when tooltip shows', (
+        WidgetTester tester,
+      ) async {
         bool showCalled = false;
 
         await tester.pumpWidget(
@@ -485,8 +494,9 @@ void main() {
         expect(showCalled, isTrue);
       });
 
-      testWidgets('onDismiss is called when tooltip hides',
-          (WidgetTester tester) async {
+      testWidgets('onDismiss is called when tooltip hides', (
+        WidgetTester tester,
+      ) async {
         bool dismissCalled = false;
 
         await tester.pumpWidget(
@@ -595,8 +605,9 @@ void main() {
     });
 
     group('Axis', () {
-      testWidgets('vertical axis positions tooltip above/below',
-          (WidgetTester tester) async {
+      testWidgets('vertical axis positions tooltip above/below', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -618,8 +629,9 @@ void main() {
         expect(find.text('Tooltip message'), findsOneWidget);
       });
 
-      testWidgets('horizontal axis positions tooltip left/right',
-          (WidgetTester tester) async {
+      testWidgets('horizontal axis positions tooltip left/right', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -643,8 +655,9 @@ void main() {
     });
 
     group('AutoFlip', () {
-      testWidgets('autoFlip positions tooltip based on screen position',
-          (WidgetTester tester) async {
+      testWidgets('autoFlip positions tooltip based on screen position', (
+        WidgetTester tester,
+      ) async {
         // Test with target at top of screen - tooltip should appear below
         await tester.pumpWidget(
           const MaterialApp(
@@ -671,8 +684,9 @@ void main() {
         expect(find.text('Tooltip message'), findsOneWidget);
       });
 
-      testWidgets('autoFlip false respects explicit direction',
-          (WidgetTester tester) async {
+      testWidgets('autoFlip false respects explicit direction', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -697,174 +711,185 @@ void main() {
     });
 
     group('autoFlip behavior', () {
-      testWidgets('autoFlip false without direction defaults to showing below',
-          (WidgetTester tester) async {
-        final controller = TooltipController();
+      testWidgets(
+        'autoFlip false without direction defaults to showing below',
+        (WidgetTester tester) async {
+          final controller = TooltipController();
 
-        // Place target at bottom of screen — without autoFlip,
-        // tooltip should still appear below (default), not flip to top.
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(bottom: 100),
-                  child: WidgetTooltip(
-                    message: const Text('Tooltip message'),
-                    controller: controller,
-                    autoFlip: false,
-                    animation: WidgetTooltipAnimation.none,
-                    child: const Text('Target'),
+          // Place target at bottom of screen — without autoFlip,
+          // tooltip should still appear below (default), not flip to top.
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.only(bottom: 100),
+                    child: WidgetTooltip(
+                      message: const Text('Tooltip message'),
+                      controller: controller,
+                      autoFlip: false,
+                      animation: WidgetTooltipAnimation.none,
+                      child: const Text('Target'),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
+          );
 
-        controller.show();
-        await tester.pumpAndSettle();
+          controller.show();
+          await tester.pumpAndSettle();
 
-        // Tooltip should be visible (rendered below target as default)
-        expect(find.text('Tooltip message'), findsOneWidget);
+          // Tooltip should be visible (rendered below target as default)
+          expect(find.text('Tooltip message'), findsOneWidget);
 
-        // Verify the tooltip is positioned below the target
-        final targetBox = tester.renderObject(find.text('Target')) as RenderBox;
-        final targetPos = targetBox.localToGlobal(Offset.zero);
+          // Verify the tooltip is positioned below the target
+          final targetBox =
+              tester.renderObject(find.text('Target')) as RenderBox;
+          final targetPos = targetBox.localToGlobal(Offset.zero);
 
-        final tooltipBox =
-            tester.renderObject(find.text('Tooltip message')) as RenderBox;
-        final tooltipPos = tooltipBox.localToGlobal(Offset.zero);
+          final tooltipBox =
+              tester.renderObject(find.text('Tooltip message')) as RenderBox;
+          final tooltipPos = tooltipBox.localToGlobal(Offset.zero);
 
-        // Tooltip top should be at or below the target bottom
-        expect(tooltipPos.dy, greaterThanOrEqualTo(targetPos.dy));
-      });
+          // Tooltip top should be at or below the target bottom
+          expect(tooltipPos.dy, greaterThanOrEqualTo(targetPos.dy));
+        },
+      );
 
       testWidgets(
-          'autoFlip false with direction top always shows above regardless of position',
-          (WidgetTester tester) async {
-        final controller = TooltipController();
+        'autoFlip false with direction top always shows above regardless of position',
+        (WidgetTester tester) async {
+          final controller = TooltipController();
 
-        // Place target near top of screen — with autoFlip: false + direction: top,
-        // it should still show above, not flip.
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 80),
-                  child: WidgetTooltip(
-                    message: const Text('Tooltip message'),
-                    controller: controller,
-                    autoFlip: false,
-                    direction: WidgetTooltipDirection.top,
-                    animation: WidgetTooltipAnimation.none,
-                    child: const Text('Target'),
+          // Place target near top of screen — with autoFlip: false + direction: top,
+          // it should still show above, not flip.
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: Align(
+                  alignment: Alignment.topCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 80),
+                    child: WidgetTooltip(
+                      message: const Text('Tooltip message'),
+                      controller: controller,
+                      autoFlip: false,
+                      direction: WidgetTooltipDirection.top,
+                      animation: WidgetTooltipAnimation.none,
+                      child: const Text('Target'),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
+          );
 
-        controller.show();
-        await tester.pumpAndSettle();
+          controller.show();
+          await tester.pumpAndSettle();
 
-        expect(find.text('Tooltip message'), findsOneWidget);
+          expect(find.text('Tooltip message'), findsOneWidget);
 
-        // Verify the tooltip is positioned above the target
-        final targetBox = tester.renderObject(find.text('Target')) as RenderBox;
-        final targetPos = targetBox.localToGlobal(Offset.zero);
+          // Verify the tooltip is positioned above the target
+          final targetBox =
+              tester.renderObject(find.text('Target')) as RenderBox;
+          final targetPos = targetBox.localToGlobal(Offset.zero);
 
-        final tooltipBox =
-            tester.renderObject(find.text('Tooltip message')) as RenderBox;
-        final tooltipPos = tooltipBox.localToGlobal(Offset.zero);
+          final tooltipBox =
+              tester.renderObject(find.text('Tooltip message')) as RenderBox;
+          final tooltipPos = tooltipBox.localToGlobal(Offset.zero);
 
-        // Tooltip bottom should be at or above the target top
-        expect(tooltipPos.dy + tooltipBox.size.height,
-            lessThanOrEqualTo(targetPos.dy + 20)); // allow some padding
-      });
+          // Tooltip bottom should be at or above the target top
+          expect(
+            tooltipPos.dy + tooltipBox.size.height,
+            lessThanOrEqualTo(targetPos.dy + 20),
+          ); // allow some padding
+        },
+      );
 
       testWidgets(
-          'autoFlip true (default) auto-positions based on screen center',
-          (WidgetTester tester) async {
-        final controller = TooltipController();
+        'autoFlip true (default) auto-positions based on screen center',
+        (WidgetTester tester) async {
+          final controller = TooltipController();
 
-        // Place target at top of screen — with autoFlip: true (default),
-        // it should auto-position below the target since it's in the top half.
-        await tester.pumpWidget(
-          MaterialApp(
-            home: Scaffold(
-              body: Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 50),
-                  child: WidgetTooltip(
-                    message: const Text('Tooltip message'),
-                    controller: controller,
-                    autoFlip: true,
-                    animation: WidgetTooltipAnimation.none,
-                    child: const Text('Target'),
+          // Place target at top of screen — with autoFlip: true (default),
+          // it should auto-position below the target since it's in the top half.
+          await tester.pumpWidget(
+            MaterialApp(
+              home: Scaffold(
+                body: Align(
+                  alignment: Alignment.topCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 50),
+                    child: WidgetTooltip(
+                      message: const Text('Tooltip message'),
+                      controller: controller,
+                      autoFlip: true,
+                      animation: WidgetTooltipAnimation.none,
+                      child: const Text('Target'),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
+          );
 
-        controller.show();
-        await tester.pumpAndSettle();
+          controller.show();
+          await tester.pumpAndSettle();
 
-        expect(find.text('Tooltip message'), findsOneWidget);
+          expect(find.text('Tooltip message'), findsOneWidget);
 
-        // Verify the tooltip is positioned below the target (auto-flipped to bottom)
-        final targetBox = tester.renderObject(find.text('Target')) as RenderBox;
-        final targetPos = targetBox.localToGlobal(Offset.zero);
+          // Verify the tooltip is positioned below the target (auto-flipped to bottom)
+          final targetBox =
+              tester.renderObject(find.text('Target')) as RenderBox;
+          final targetPos = targetBox.localToGlobal(Offset.zero);
 
-        final tooltipBox =
-            tester.renderObject(find.text('Tooltip message')) as RenderBox;
-        final tooltipPos = tooltipBox.localToGlobal(Offset.zero);
+          final tooltipBox =
+              tester.renderObject(find.text('Tooltip message')) as RenderBox;
+          final tooltipPos = tooltipBox.localToGlobal(Offset.zero);
 
-        // Tooltip should be below the target
-        expect(tooltipPos.dy, greaterThanOrEqualTo(targetPos.dy));
-      });
+          // Tooltip should be below the target
+          expect(tooltipPos.dy, greaterThanOrEqualTo(targetPos.dy));
+        },
+      );
     });
 
     group('Direction with autoFlip (Issue #7)', () {
       testWidgets(
-          'direction top is respected with autoFlip true in top half of screen',
-          (WidgetTester tester) async {
-        await tester.pumpWidget(
-          const MaterialApp(
-            home: Scaffold(
-              body: Align(
-                alignment: Alignment.topCenter,
-                child: Padding(
-                  padding: EdgeInsets.only(top: 50),
-                  child: WidgetTooltip(
-                    message: Text('Tooltip message'),
-                    triggerMode: WidgetTooltipTriggerMode.tap,
-                    direction: WidgetTooltipDirection.top,
-                    autoFlip: true,
-                    animation: WidgetTooltipAnimation.none,
-                    child: Text('Target'),
+        'direction top is respected with autoFlip true in top half of screen',
+        (WidgetTester tester) async {
+          await tester.pumpWidget(
+            const MaterialApp(
+              home: Scaffold(
+                body: Align(
+                  alignment: Alignment.topCenter,
+                  child: Padding(
+                    padding: EdgeInsets.only(top: 50),
+                    child: WidgetTooltip(
+                      message: Text('Tooltip message'),
+                      triggerMode: WidgetTooltipTriggerMode.tap,
+                      direction: WidgetTooltipDirection.top,
+                      autoFlip: true,
+                      animation: WidgetTooltipAnimation.none,
+                      child: Text('Target'),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        );
+          );
 
-        await tester.tap(find.text('Target'));
-        await tester.pumpAndSettle();
+          await tester.tap(find.text('Target'));
+          await tester.pumpAndSettle();
 
-        expect(find.text('Tooltip message'), findsOneWidget);
-      });
+          expect(find.text('Tooltip message'), findsOneWidget);
+        },
+      );
 
-      testWidgets('direction top is respected in ListView items',
-          (WidgetTester tester) async {
+      testWidgets('direction top is respected in ListView items', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
@@ -910,8 +935,9 @@ void main() {
     });
 
     group('DismissMode tapOutside', () {
-      testWidgets('tapOutside dismisses only on tap outside tooltip',
-          (WidgetTester tester) async {
+      testWidgets('tapOutside dismisses only on tap outside tooltip', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -940,8 +966,9 @@ void main() {
     });
 
     group('Triangle', () {
-      testWidgets('triangle is rendered with tooltip',
-          (WidgetTester tester) async {
+      testWidgets('triangle is rendered with tooltip', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -967,8 +994,44 @@ void main() {
     });
 
     group('Controller reuse', () {
-      testWidgets('controller can be reused after widget rebuild',
-          (WidgetTester tester) async {
+      testWidgets('swapping controllers cancels the old pending show', (
+        tester,
+      ) async {
+        final first = TooltipController();
+        final second = TooltipController();
+        Widget app(TooltipController? controller) => MaterialApp(
+          home: Center(
+            child: WidgetTooltip(
+              controller: controller,
+              showDelay: const Duration(milliseconds: 100),
+              message: const Text('Message'),
+              child: const Text('Target'),
+            ),
+          ),
+        );
+        await tester.pumpWidget(app(first));
+        first.show();
+        await tester.pumpWidget(app(second));
+        await tester.pump(const Duration(milliseconds: 150));
+        expect(find.text('Message'), findsNothing);
+        second.show();
+        await tester.pump(const Duration(milliseconds: 150));
+        await tester.pumpAndSettle();
+        expect(find.text('Message'), findsOneWidget);
+        first.dismiss();
+        await tester.pumpAndSettle();
+        expect(find.text('Message'), findsOneWidget);
+        await tester.pumpWidget(app(null));
+        await tester.pumpAndSettle();
+        expect(find.text('Message'), findsNothing);
+        second.dismiss();
+        first.dispose();
+        second.dispose();
+      });
+
+      testWidgets('controller can be reused after widget rebuild', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1015,8 +1078,9 @@ void main() {
     });
 
     group('RTL support', () {
-      testWidgets('tooltip shows correctly in RTL layout',
-          (WidgetTester tester) async {
+      testWidgets('tooltip shows correctly in RTL layout', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const Directionality(
             textDirection: TextDirection.rtl,
@@ -1041,8 +1105,9 @@ void main() {
         expect(find.text('RTL Tooltip'), findsOneWidget);
       });
 
-      testWidgets('tooltip shows correctly in RTL with horizontal axis',
-          (WidgetTester tester) async {
+      testWidgets('tooltip shows correctly in RTL with horizontal axis', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const Directionality(
             textDirection: TextDirection.rtl,
@@ -1068,8 +1133,9 @@ void main() {
         expect(find.text('RTL Horizontal Tooltip'), findsOneWidget);
       });
 
-      testWidgets('RTL with EdgeInsetsDirectional padding resolves correctly',
-          (WidgetTester tester) async {
+      testWidgets('RTL with EdgeInsetsDirectional padding resolves correctly', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const Directionality(
             textDirection: TextDirection.rtl,
@@ -1095,8 +1161,9 @@ void main() {
         expect(find.text('RTL Padded Tooltip'), findsOneWidget);
       });
 
-      testWidgets('RTL with explicit direction is respected',
-          (WidgetTester tester) async {
+      testWidgets('RTL with explicit direction is respected', (
+        WidgetTester tester,
+      ) async {
         for (final direction in WidgetTooltipDirection.values) {
           await tester.pumpWidget(
             Directionality(
@@ -1130,8 +1197,9 @@ void main() {
     });
 
     group('Accessibility', () {
-      testWidgets('child has Semantics with label when semanticLabel is set',
-          (WidgetTester tester) async {
+      testWidgets('child has Semantics with label when semanticLabel is set', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -1155,8 +1223,9 @@ void main() {
         expect(semantics, findsOneWidget);
       });
 
-      testWidgets('child has long press hint when trigger mode is longPress',
-          (WidgetTester tester) async {
+      testWidgets('child has long press hint when trigger mode is longPress', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -1181,38 +1250,40 @@ void main() {
       });
 
       testWidgets(
-          'tooltip overlay has Semantics when semanticLabel is provided',
-          (WidgetTester tester) async {
-        await tester.pumpWidget(
-          const MaterialApp(
-            home: Scaffold(
-              body: Center(
-                child: WidgetTooltip(
-                  message: Text('Tooltip message'),
-                  semanticLabel: 'Help tooltip',
-                  triggerMode: WidgetTooltipTriggerMode.tap,
-                  child: Text('Target'),
+        'tooltip overlay has Semantics when semanticLabel is provided',
+        (WidgetTester tester) async {
+          await tester.pumpWidget(
+            const MaterialApp(
+              home: Scaffold(
+                body: Center(
+                  child: WidgetTooltip(
+                    message: Text('Tooltip message'),
+                    semanticLabel: 'Help tooltip',
+                    triggerMode: WidgetTooltipTriggerMode.tap,
+                    child: Text('Target'),
+                  ),
                 ),
               ),
             ),
-          ),
-        );
+          );
 
-        await tester.tap(find.text('Target'));
-        await tester.pumpAndSettle();
+          await tester.tap(find.text('Target'));
+          await tester.pumpAndSettle();
 
-        // The overlay should contain a Semantics widget with liveRegion
-        final semantics = find.byWidgetPredicate(
-          (widget) =>
-              widget is Semantics &&
-              widget.properties.liveRegion == true &&
-              widget.properties.label == 'Help tooltip',
-        );
-        expect(semantics, findsOneWidget);
-      });
+          // The overlay should contain a Semantics widget with liveRegion
+          final semantics = find.byWidgetPredicate(
+            (widget) =>
+                widget is Semantics &&
+                widget.properties.liveRegion == true &&
+                widget.properties.label == 'Help tooltip',
+          );
+          expect(semantics, findsOneWidget);
+        },
+      );
 
-      testWidgets('no Semantics wrapper when semanticLabel is null',
-          (WidgetTester tester) async {
+      testWidgets('no Semantics wrapper when semanticLabel is null', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -1243,8 +1314,9 @@ void main() {
     });
 
     group('Edge cases', () {
-      testWidgets('rapid show/dismiss does not cause errors',
-          (WidgetTester tester) async {
+      testWidgets('rapid show/dismiss does not cause errors', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1275,8 +1347,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('widget disposal during animation does not cause errors',
-          (WidgetTester tester) async {
+      testWidgets('widget disposal during animation does not cause errors', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1301,11 +1374,7 @@ void main() {
         // Dispose widget during animation
         await tester.pumpWidget(
           const MaterialApp(
-            home: Scaffold(
-              body: Center(
-                child: Text('No tooltip'),
-              ),
-            ),
+            home: Scaffold(body: Center(child: Text('No tooltip'))),
           ),
         );
 
@@ -1317,8 +1386,9 @@ void main() {
     });
 
     group('TooltipGroup', () {
-      testWidgets('showing one tooltip dismisses others in the same group',
-          (WidgetTester tester) async {
+      testWidgets('showing one tooltip dismisses others in the same group', (
+        WidgetTester tester,
+      ) async {
         final group = TooltipGroup();
         final controller1 = TooltipController(group: group);
         final controller2 = TooltipController(group: group);
@@ -1359,8 +1429,9 @@ void main() {
         expect(controller1.isShow, isFalse);
       });
 
-      testWidgets('dismissAll dismisses all tooltips in the group',
-          (WidgetTester tester) async {
+      testWidgets('dismissAll dismisses all tooltips in the group', (
+        WidgetTester tester,
+      ) async {
         final group = TooltipGroup();
         final controller1 = TooltipController(group: group);
         final controller2 = TooltipController(group: group);
@@ -1398,8 +1469,9 @@ void main() {
         expect(controller1.isShow, isFalse);
       });
 
-      testWidgets('controllers without group are independent',
-          (WidgetTester tester) async {
+      testWidgets('controllers without group are independent', (
+        WidgetTester tester,
+      ) async {
         final controller1 = TooltipController();
         final controller2 = TooltipController();
 
@@ -1438,8 +1510,9 @@ void main() {
     });
 
     group('ShowDelay / HideDelay', () {
-      testWidgets('showDelay delays tooltip appearance',
-          (WidgetTester tester) async {
+      testWidgets('showDelay delays tooltip appearance', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1473,8 +1546,9 @@ void main() {
         expect(find.text('Delayed tooltip'), findsOneWidget);
       });
 
-      testWidgets('hideDelay delays tooltip dismissal',
-          (WidgetTester tester) async {
+      testWidgets('hideDelay delays tooltip dismissal', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1511,8 +1585,9 @@ void main() {
         expect(find.text('Delayed hide'), findsNothing);
       });
 
-      testWidgets('dismiss cancels pending show delay',
-          (WidgetTester tester) async {
+      testWidgets('dismiss cancels pending show delay', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1542,8 +1617,9 @@ void main() {
         expect(find.text('Cancelled tooltip'), findsNothing);
       });
 
-      testWidgets('show cancels pending hide delay',
-          (WidgetTester tester) async {
+      testWidgets('show cancels pending hide delay', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1581,8 +1657,9 @@ void main() {
     });
 
     group('messageMaxWidth', () {
-      testWidgets('messageMaxWidth constrains width',
-          (WidgetTester tester) async {
+      testWidgets('messageMaxWidth constrains width', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1616,8 +1693,9 @@ void main() {
         expect(tooltipConstrainedBox, isNotEmpty);
       });
 
-      testWidgets('messageMaxWidth capped by screen width',
-          (WidgetTester tester) async {
+      testWidgets('messageMaxWidth capped by screen width', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1657,8 +1735,9 @@ void main() {
     });
 
     group('DismissOnScroll', () {
-      testWidgets('tooltip dismisses when scrollable scrolls',
-          (WidgetTester tester) async {
+      testWidgets('tooltip dismisses when scrollable scrolls', (
+        WidgetTester tester,
+      ) async {
         await tester.pumpWidget(
           MaterialApp(
             home: Scaffold(
@@ -1689,8 +1768,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('dismissOnScroll false keeps tooltip on scroll',
-          (WidgetTester tester) async {
+      testWidgets('dismissOnScroll false keeps tooltip on scroll', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1728,8 +1808,9 @@ void main() {
     });
 
     group('Barrier', () {
-      testWidgets('touch-through area renders ClipPath',
-          (WidgetTester tester) async {
+      testWidgets('touch-through area renders ClipPath', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1759,16 +1840,16 @@ void main() {
         await tester.pumpAndSettle();
 
         // Should find at least one ClipPath for the touch-through area
-        final clipPaths =
-            tester.widgetList<ClipPath>(find.byType(ClipPath));
+        final clipPaths = tester.widgetList<ClipPath>(find.byType(ClipPath));
         final hasTouchThroughClipper = clipPaths.any(
           (cp) => cp.clipper.toString().contains('_TouchThroughClipper'),
         );
         expect(hasTouchThroughClipper, isTrue);
       });
 
-      testWidgets('renders barrier when configured',
-          (WidgetTester tester) async {
+      testWidgets('renders barrier when configured', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1800,8 +1881,7 @@ void main() {
         expect(containers.isNotEmpty, isTrue);
       });
 
-      testWidgets('barrier tap dismisses tooltip',
-          (WidgetTester tester) async {
+      testWidgets('barrier tap dismisses tooltip', (WidgetTester tester) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1833,8 +1913,9 @@ void main() {
         expect(find.text('Tooltip message'), findsNothing);
       });
 
-      testWidgets('barrier with blur renders BackdropFilter',
-          (WidgetTester tester) async {
+      testWidgets('barrier with blur renders BackdropFilter', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1868,8 +1949,9 @@ void main() {
     });
 
     group('Close Button', () {
-      testWidgets('renders close button when configured',
-          (WidgetTester tester) async {
+      testWidgets('renders close button when configured', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1900,8 +1982,7 @@ void main() {
         expect(find.byIcon(Icons.close), findsOneWidget);
       });
 
-      testWidgets('renders outside close button',
-          (WidgetTester tester) async {
+      testWidgets('renders outside close button', (WidgetTester tester) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1932,8 +2013,9 @@ void main() {
         expect(find.byIcon(Icons.close), findsOneWidget);
       });
 
-      testWidgets('close button dismisses tooltip',
-          (WidgetTester tester) async {
+      testWidgets('close button dismisses tooltip', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -1966,8 +2048,9 @@ void main() {
     });
 
     group('decorationBuilder', () {
-      testWidgets('uses custom decoration builder',
-          (WidgetTester tester) async {
+      testWidgets('uses custom decoration builder', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -2003,8 +2086,9 @@ void main() {
     });
 
     group('Separate Animation Durations', () {
-      testWidgets('showAnimationDuration controls forward animation',
-          (WidgetTester tester) async {
+      testWidgets('showAnimationDuration controls forward animation', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
 
         await tester.pumpWidget(
@@ -2026,8 +2110,7 @@ void main() {
         );
 
         controller.show();
-        await tester.pump(); // Phase 1
-        await tester.pump(); // Phase 2 - animation starts
+        await tester.pump(); // The first layout also starts the animation.
 
         // At 200ms, animation should still be in progress (500ms total)
         await tester.pump(const Duration(milliseconds: 200));
@@ -2040,8 +2123,7 @@ void main() {
     });
 
     group('Mouse Cursor', () {
-      testWidgets('applies mouse cursor to child',
-          (WidgetTester tester) async {
+      testWidgets('applies mouse cursor to child', (WidgetTester tester) async {
         await tester.pumpWidget(
           const MaterialApp(
             home: Scaffold(
@@ -2057,17 +2139,20 @@ void main() {
           ),
         );
 
-        final mouseRegions =
-            tester.widgetList<MouseRegion>(find.byType(MouseRegion));
-        final hasClickCursor =
-            mouseRegions.any((m) => m.cursor == SystemMouseCursors.click);
+        final mouseRegions = tester.widgetList<MouseRegion>(
+          find.byType(MouseRegion),
+        );
+        final hasClickCursor = mouseRegions.any(
+          (m) => m.cursor == SystemMouseCursors.click,
+        );
         expect(hasClickCursor, isTrue);
       });
     });
 
     group('onLongPress', () {
-      testWidgets('onLongPress callback fires on tooltip long press',
-          (WidgetTester tester) async {
+      testWidgets('onLongPress callback fires on tooltip long press', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
         bool longPressTriggered = false;
 
@@ -2098,8 +2183,9 @@ void main() {
     });
 
     group('Shadows', () {
-      testWidgets('shadows are applied to tooltip decoration',
-          (WidgetTester tester) async {
+      testWidgets('shadows are applied to tooltip decoration', (
+        WidgetTester tester,
+      ) async {
         final controller = TooltipController();
         const testShadows = [
           BoxShadow(

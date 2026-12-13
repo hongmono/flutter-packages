@@ -78,7 +78,7 @@ Flutter 앱을 위한 고도로 커스터마이징 가능한 툴팁 위젯. 스�
 
 ```yaml
 dependencies:
-  widget_tooltip: ^1.4.0
+  widget_tooltip: ^1.5.0
 ```
 
 ```bash
@@ -366,8 +366,8 @@ WidgetTooltip(
 
 ## 요구사항
 
-- Flutter SDK: >=3.0.0
-- Dart SDK: >=3.2.5
+- Flutter SDK: >=3.44.0
+- Dart SDK: >=3.12.0
 
 ## 라이선스
 

@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A triangle indicator widget for tooltips that supports all directions.
 class TooltipTriangle extends StatelessWidget {
@@ -32,20 +32,14 @@ class TooltipTriangle extends StatelessWidget {
     return Transform.rotate(
       angle: rotationAngle,
       child: CustomPaint(
-        painter: _TooltipTrianglePainter(
-          color: color,
-          radius: radius,
-        ),
+        painter: _TooltipTrianglePainter(color: color, radius: radius),
       ),
     );
   }
 }
 
 class _TooltipTrianglePainter extends CustomPainter {
-  const _TooltipTrianglePainter({
-    required this.color,
-    required this.radius,
-  });
+  const _TooltipTrianglePainter({required this.color, required this.radius});
 
   final Color color;
   final double radius;
@@ -63,7 +57,7 @@ class _TooltipTrianglePainter extends CustomPainter {
     final double p = (b * r) / sqrt(b * b + a * a);
     final double q =
         -(b * b * sqrt(b * b + a * a) * r - a * b * b * b - a * a * a * b) /
-            (a * b * b + a * a * a);
+        (a * b * b + a * a * a);
 
     final path = Path();
     path.moveTo(a + a, size.height); // Bottom right

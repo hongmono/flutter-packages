@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Position of the close button relative to the tooltip.
 enum CloseButtonPosition {

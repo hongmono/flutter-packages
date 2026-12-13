@@ -1,3 +1,9 @@
+## 1.5.0
+
+* Position the tooltip and arrow together during layout, removing the invisible measurement frame. The arrow stays aligned when the message resizes.
+* Detach replaced controllers and cancel pending timers on controller changes.
+* Migrate to the official `material_ui` package and announce labels in the current view and text direction. Requires Flutter 3.44.0 and Dart 3.12.0 or later.
+
 ## 1.4.1
 
 ### Improvements

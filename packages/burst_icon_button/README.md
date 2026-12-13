@@ -21,7 +21,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  burst_icon_button: ^0.1.38
+  burst_icon_button: ^0.2.4
 ```
 
 Then run:

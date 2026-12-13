@@ -1,6 +1,6 @@
 import 'dart:math' show max;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// The alignment position for initial placement of the floating widget.
 ///
@@ -419,6 +419,7 @@ class _FloatingWidgetState extends State<FloatingWidget>
   }
 
   void _setPositionImmediate(Offset position) {
+    _animationController.stop();
     setState(() {
       _position = position;
     });
@@ -427,6 +428,7 @@ class _FloatingWidgetState extends State<FloatingWidget>
 
   void _animateTo(Offset target) {
     if (_position == target) {
+      _animationController.stop();
       widget.onPositionChanged?.call(target);
       return;
     }

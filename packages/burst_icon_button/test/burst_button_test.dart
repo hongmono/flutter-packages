@@ -1,5 +1,5 @@
 import 'package:burst_icon_button/burst_icon_button.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Widget buildTestApp(Widget child) {
@@ -91,6 +91,24 @@ void main() {
 
       // Burst icon should be gone after animation completes.
       expect(find.byIcon(Icons.favorite), findsNothing);
+    });
+
+    testWidgets('zero duration leaves no completed bursts behind',
+        (tester) async {
+      var presses = 0;
+      await tester.pumpWidget(buildTestApp(BurstIconButton(
+        icon: const Icon(Icons.star_border),
+        burstIcon: const Icon(Icons.star),
+        duration: Duration.zero,
+        maxConcurrentBursts: 1,
+        onPressed: () => presses++,
+      )));
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byIcon(Icons.star_border));
+        await tester.pumpAndSettle();
+        expect(find.byIcon(Icons.star), findsNothing);
+      }
+      expect(presses, 2);
     });
 
     testWidgets('long press creates continuous burst icons', (tester) async {

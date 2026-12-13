@@ -1,3 +1,8 @@
+## 0.1.5
+
+* Cancel an in-progress animation when the controller moves the widget immediately, preventing stale positions and callbacks.
+* Use Flutter's widgets library at runtime and update the Material example and tests for Flutter 3.50.
+
 ## 0.1.4
 
 ### Improvements

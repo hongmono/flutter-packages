@@ -21,8 +21,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  draggable_float:
-    path: packages/draggable_float  # or your preferred source
+  draggable_float: ^0.1.5
 ```
 
 ## Usage

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widget_tooltip/widget_tooltip.dart';
 
 void main() => runApp(const MyApp());
@@ -67,10 +67,7 @@ class TooltipExample extends StatelessWidget {
               triggerMode: WidgetTooltipTriggerMode.tap,
               decorationBuilder: (child) => Card(
                 elevation: 8,
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: child,
-                ),
+                child: Padding(padding: const EdgeInsets.all(16), child: child),
               ),
               triangleColor: Colors.white,
               child: const Icon(Icons.palette, size: 40),

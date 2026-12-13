@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:draggable_float/draggable_float.dart';
 
@@ -327,6 +327,24 @@ void main() {
 
       expect(controller.currentPosition.dx, closeTo(200, 2));
       expect(controller.currentPosition.dy, closeTo(200, 2));
+    });
+
+    testWidgets('immediate move cancels an in-flight animation',
+        (tester) async {
+      final controller = FloatingWidgetController();
+      final positions = <Offset>[];
+      await tester.pumpWidget(buildApp(
+        controller: controller,
+        onPositionChanged: positions.add,
+      ));
+      controller.setPosition(const Offset(300, 300));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      const destination = Offset(50, 70);
+      controller.setPosition(destination, animate: false);
+      await tester.pumpAndSettle();
+      expect(controller.currentPosition, destination);
+      expect(positions, [destination]);
     });
 
     testWidgets('controller currentPosition when detached', (tester) async {

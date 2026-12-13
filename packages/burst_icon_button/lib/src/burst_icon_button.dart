@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Internal data class that holds state for each burst icon animation.
 class _IconData {
@@ -211,6 +211,8 @@ class _BurstIconButtonState extends State<BurstIconButton>
   }
 
   void _spawnBurst() {
+    // A zero-length animation completes synchronously and has no visible frames.
+    if (widget.duration == Duration.zero) return;
     final count = widget.burstCount ?? 1;
     final maxBursts = widget.maxConcurrentBursts;
     var spawned = false;

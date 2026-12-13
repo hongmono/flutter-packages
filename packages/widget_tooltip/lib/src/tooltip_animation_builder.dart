@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'enums.dart';
 
@@ -16,28 +16,25 @@ class TooltipAnimationBuilder {
   final WidgetTooltipAnimation animation;
 
   /// Wraps the child widget with the appropriate animation.
-  Widget build({
-    required Widget child,
-    required Alignment scaleAlignment,
-  }) {
+  Widget build({required Widget child, required Alignment scaleAlignment}) {
     return switch (animation) {
       WidgetTooltipAnimation.fade => FadeTransition(
-          opacity: animationValue,
-          child: child,
-        ),
+        opacity: animationValue,
+        child: child,
+      ),
       WidgetTooltipAnimation.scale => ScaleTransition(
+        scale: animationValue,
+        alignment: scaleAlignment,
+        child: child,
+      ),
+      WidgetTooltipAnimation.scaleAndFade => FadeTransition(
+        opacity: animationValue,
+        child: ScaleTransition(
           scale: animationValue,
           alignment: scaleAlignment,
           child: child,
         ),
-      WidgetTooltipAnimation.scaleAndFade => FadeTransition(
-          opacity: animationValue,
-          child: ScaleTransition(
-            scale: animationValue,
-            alignment: scaleAlignment,
-            child: child,
-          ),
-        ),
+      ),
       WidgetTooltipAnimation.none => child,
     };
   }

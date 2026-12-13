@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configuration for the tooltip's background barrier overlay.
 ///
@@ -59,11 +59,7 @@ class TooltipBarrier {
 
 /// A widget that renders the barrier overlay behind the tooltip.
 class TooltipBarrierWidget extends StatelessWidget {
-  const TooltipBarrierWidget({
-    super.key,
-    required this.config,
-    this.onTap,
-  });
+  const TooltipBarrierWidget({super.key, required this.config, this.onTap});
 
   final TooltipBarrier config;
   final VoidCallback? onTap;

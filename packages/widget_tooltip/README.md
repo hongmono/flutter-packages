@@ -78,7 +78,7 @@ Allow touch events to pass through a specific area of the barrier — useful for
 
 ```yaml
 dependencies:
-  widget_tooltip: ^1.4.0
+  widget_tooltip: ^1.5.0
 ```
 
 ```bash
@@ -366,8 +366,8 @@ WidgetTooltip(
 
 ## Requirements
 
-- Flutter SDK: >=3.0.0
-- Dart SDK: >=3.2.5
+- Flutter SDK: >=3.44.0
+- Dart SDK: >=3.12.0
 
 ## License
 

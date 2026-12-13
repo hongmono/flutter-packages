@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// A controller for programmatically showing and hiding a [WidgetTooltip].
 ///
@@ -31,9 +31,9 @@ import 'package:flutter/material.dart';
 class TooltipController extends ChangeNotifier {
   /// Creates a tooltip controller.
   ///
-  /// If [group] is provided, showing this tooltip will automatically
+  /// If a `group` is provided, showing this tooltip will automatically
   /// dismiss any other tooltip in the same group.
-  TooltipController({TooltipGroup? group}) : _group = group {
+  TooltipController({this._group}) {
     _group?._register(this);
   }
 

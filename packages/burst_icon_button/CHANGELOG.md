@@ -1,3 +1,8 @@
+## 0.2.4
+
+* Prevent zero-duration bursts from leaving completed icons in the stack or consuming the concurrent burst limit.
+* Use Flutter's widgets library at runtime and update the Material example and tests for Flutter 3.50.
+
 ## 0.2.3
 
 ### Improvements

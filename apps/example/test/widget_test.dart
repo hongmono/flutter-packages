@@ -7,6 +7,12 @@ void main() {
     await tester.pumpWidget(const ShowcaseApp());
     await tester.pumpAndSettle();
 
-    expect(find.text('Flutter Packages Showcase'), findsOneWidget);
+    for (final name in [
+      'widget_tooltip',
+      'burst_icon_button',
+      'draggable_float',
+    ]) {
+      expect(find.text(name), findsOneWidget);
+    }
   });
 }
