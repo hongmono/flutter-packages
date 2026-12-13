@@ -78,7 +78,7 @@ Flutter 앱을 위한 고도로 커스터마이징 가능한 툴팁 위젯. 스�
 
 ```yaml
 dependencies:
-  widget_tooltip: ^1.5.0
+  widget_tooltip: ^1.5.1
 ```
 
 ```bash
@@ -247,6 +247,7 @@ WidgetTooltip(
 ```dart
 WidgetTooltip(
   message: Text('그림자 툴팁'),
+  triangleColor: Colors.white,
   triggerMode: WidgetTooltipTriggerMode.tap,
   messageDecoration: BoxDecoration(
     color: Colors.white,

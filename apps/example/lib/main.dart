@@ -42,7 +42,7 @@ class HomePage extends StatelessWidget {
       route: '/widget_tooltip',
       icon: Icons.chat_bubble_outline,
       color: Colors.indigo,
-      version: '1.5.0',
+      version: '1.5.1',
     ),
     _PackageInfo(
       name: 'burst_icon_button',

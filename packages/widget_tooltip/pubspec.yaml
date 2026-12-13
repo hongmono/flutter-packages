@@ -1,6 +1,6 @@
 name: widget_tooltip
 description: "Customizable Flutter tooltips with automatic positioning, tap and hover triggers, animations, barriers, and manual controls."
-version: 1.5.0
+version: 1.5.1
 repository: https://github.com/hongmono/flutter-packages/tree/main/packages/widget_tooltip
 homepage: https://github.com/hongmono/flutter-packages
 

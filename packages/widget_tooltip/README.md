@@ -78,7 +78,7 @@ Allow touch events to pass through a specific area of the barrier — useful for
 
 ```yaml
 dependencies:
-  widget_tooltip: ^1.5.0
+  widget_tooltip: ^1.5.1
 ```
 
 ```bash
@@ -247,6 +247,7 @@ WidgetTooltip(
 ```dart
 WidgetTooltip(
   message: Text('Shadow tooltip'),
+  triangleColor: Colors.white,
   triggerMode: WidgetTooltipTriggerMode.tap,
   messageDecoration: BoxDecoration(
     color: Colors.white,

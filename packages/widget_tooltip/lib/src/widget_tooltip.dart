@@ -16,6 +16,8 @@ export 'tooltip_barrier.dart' show TooltipBarrier, ClipAreaShape;
 export 'tooltip_close_button.dart' show TooltipCloseButton, CloseButtonPosition;
 export 'tooltip_controller.dart';
 
+part 'bubble_decoration.dart';
+
 /// A highly customizable tooltip widget that displays a message when triggered.
 ///
 /// The bubble and arrow are positioned during layout, before the first paint.
@@ -185,7 +187,7 @@ class WidgetTooltip extends StatefulWidget {
   /// Called when the tooltip content is long-pressed.
   final VoidCallback? onLongPress;
 
-  /// Box shadows applied to the tooltip message container.
+  /// Box shadows cast by the combined outline of the message and arrow.
   ///
   /// When provided, these shadows are added to the tooltip decoration.
   /// This is a convenience alternative to setting boxShadow in
@@ -438,11 +440,16 @@ class _WidgetTooltipState extends State<WidgetTooltip>
           )
         : widget.messageDecoration;
 
+    final useBubble =
+        widget.decorationBuilder == null &&
+        (effectiveDecoration.boxShadow?.isNotEmpty ?? false);
     final Widget messageContent = widget.decorationBuilder != null
         ? widget.decorationBuilder!(widget.message)
         : Container(
-            padding: widget.messagePadding,
-            decoration: effectiveDecoration,
+            padding: useBubble
+                ? widget.messagePadding.add(effectiveDecoration.padding)
+                : widget.messagePadding,
+            decoration: useBubble ? null : effectiveDecoration,
             child: widget.message,
           );
 
@@ -454,7 +461,7 @@ class _WidgetTooltipState extends State<WidgetTooltip>
       ),
     );
 
-    _insertOverlay(messageBox, layout);
+    _insertOverlay(messageBox, layout, useBubble ? effectiveDecoration : null);
     if (widget.animation != WidgetTooltipAnimation.none) {
       _animationController.forward();
     } else {
@@ -471,27 +478,14 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     widget.onShow?.call();
   }
 
-  void _insertOverlay(Widget messageBox, _TooltipLayout layout) {
+  void _insertOverlay(
+    Widget messageBox,
+    _TooltipLayout layout,
+    BoxDecoration? shadowedBody,
+  ) {
     final animationBuilder = TooltipAnimationBuilder(
       animation: widget.animation,
       animationValue: _animation,
-    );
-
-    final triangleDirection = switch (layout.targetAnchor) {
-      Alignment.bottomCenter => AxisDirection.up,
-      Alignment.topCenter => AxisDirection.down,
-      Alignment.centerLeft => AxisDirection.right,
-      Alignment.centerRight => AxisDirection.left,
-      _ => AxisDirection.down,
-    };
-
-    final Widget triangle = SizedBox.fromSize(
-      size: widget.triangleSize,
-      child: TooltipTriangle(
-        direction: triangleDirection,
-        color: widget.triangleColor,
-        radius: widget.triangleRadius,
-      ),
     );
 
     // Overlap the triangle by one logical pixel to avoid a seam.
@@ -507,18 +501,51 @@ class _WidgetTooltipState extends State<WidgetTooltip>
       ),
       _ => EdgeInsets.only(right: widget.triangleSize.width - 1),
     };
-    final combined = Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Padding(padding: gap, child: messageBox),
-        Positioned.fill(
-          child: CustomSingleChildLayout(
-            delegate: _ArrowDelegate(layout),
-            child: triangle,
-          ),
+    final Widget combined;
+    if (shadowedBody != null) {
+      combined = Container(
+        padding: gap,
+        decoration: _BubbleDecoration(
+          body: shadowedBody,
+          layout: layout,
+          gap: gap,
+          arrowSize: widget.triangleSize,
+          arrowRadius: widget.triangleRadius,
+          arrowColor: widget.triangleColor,
         ),
-      ],
-    );
+        child: messageBox,
+      );
+    } else {
+      final triangleDirection = switch (layout.targetAnchor) {
+        Alignment.bottomCenter => AxisDirection.up,
+        Alignment.topCenter => AxisDirection.down,
+        Alignment.centerLeft => AxisDirection.right,
+        Alignment.centerRight => AxisDirection.left,
+        _ => AxisDirection.down,
+      };
+
+      final Widget triangle = SizedBox.fromSize(
+        size: widget.triangleSize,
+        child: TooltipTriangle(
+          direction: triangleDirection,
+          color: widget.triangleColor,
+          radius: widget.triangleRadius,
+        ),
+      );
+
+      combined = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Padding(padding: gap, child: messageBox),
+          Positioned.fill(
+            child: CustomSingleChildLayout(
+              delegate: _ArrowDelegate(layout),
+              child: triangle,
+            ),
+          ),
+        ],
+      );
+    }
 
     _overlayEntry = OverlayEntry(
       builder: (_) {
@@ -679,6 +706,8 @@ class _WidgetTooltipState extends State<WidgetTooltip>
     final targetAnchor = vertical
         ? (showBelow ? Alignment.bottomCenter : Alignment.topCenter)
         : (showRight ? Alignment.centerRight : Alignment.centerLeft);
+    // Overflow is physical, independent of the preferred direction or RTL.
+    final inTopHalf = center.dy <= screenSize.height / 2;
     final edgeDistance = vertical
         ? min(center.dx, screenSize.width - center.dx)
         : min(center.dy, screenSize.height - center.dy);
@@ -691,10 +720,10 @@ class _WidgetTooltipState extends State<WidgetTooltip>
       availableHalfExtent: widget.offsetIgnore
           ? double.infinity
           : edgeDistance - padding / 2,
-      shiftTowardsEnd: vertical ? showRight : showBelow,
+      shiftTowardsEnd: vertical ? inLeftHalf : inTopHalf,
       safeOffset: vertical
-          ? (showRight ? safePadding.left : -safePadding.right)
-          : (showBelow ? safePadding.top : safePadding.bottom),
+          ? (inLeftHalf ? safePadding.left : -safePadding.right)
+          : (inTopHalf ? safePadding.top : -safePadding.bottom),
     );
   }
 

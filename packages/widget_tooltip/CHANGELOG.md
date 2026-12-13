@@ -1,3 +1,9 @@
+## 1.5.1
+
+* Paint `shadows` and `messageDecoration.boxShadow` around the combined bubble and arrow. Uniform borders follow the same outline without a line across the arrow base.
+* Keep the arrow attached near rounded corners and when the bubble moves away from a screen edge, including RTL layouts.
+* Add golden tests for all four directions, non-square arrows, translucent fills, and scale-and-fade transitions.
+
 ## 1.5.0
 
 * Position the tooltip and arrow together during layout, removing the invisible measurement frame. The arrow stays aligned when the message resizes.
